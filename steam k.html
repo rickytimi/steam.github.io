@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam kits Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #3498db;
+            --text-light: #ecf0f1;
+            --text-dark: #2c3e50;
+            --gray-bg: #f5f5f5;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+        }
+
+        .navbar {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .navbar button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .navbar button:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Brief Explanation */
+        .brief-explanation {
+            background-color: var(--gray-bg);
+            padding: 1rem 2rem;
+            text-align: center;
+            display: none;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .brief-explanation p {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: var(--text-light);
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        /* About Section */
+        .about {
+            padding: 4rem 2rem;
+            background-color: var(--gray-bg);
+        }
+
+        .about h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .about p {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 4rem 2rem;
+        }
+
+        .products h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .cement {
+            background: linear-gradient(135deg, #95a5a6 0%, #7f8c8d 100%);
+        }
+
+        .steel {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+        }
+
+        .bricks {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+
+        .paint {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .wood {
+            background: linear-gradient(135deg, #a29068 0%, #8b7355 100%);
+        }
+
+        .tiles {
+            background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+        }
+
+        .product-card h3 {
+            padding: 1.5rem 1.5rem 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .product-card p {
+            padding: 0 1.5rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .view-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 1.5rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 4rem 2rem;
+            background-color: var(--gray-bg);
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--secondary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 4rem 2rem;
+        }
+
+        .contact h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .submit-btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .about h2,
+            .products h2,
+            .services h2,
+            .contact h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">BuildPro</div>
+            <nav class="navbar">
+                <button onclick="showBrief('home')">Home</button>
+                <button onclick="showBrief('about')">About</button>
+                <button onclick="showBrief('products')">Products</button>
+                <button onclick="showBrief('services')">Services</button>
+                <button onclick="showBrief('contact')">Contact</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Brief Explanation -->
+    <div id="brief-explanation" class="brief-explanation">
+        <p id="brief-text"></p>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Steam kits Collection</h1>
+            <p>Your trusted partner for quality projects materials</p>
+            <button class="cta-btn">Explore Products</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>steam has been supplying high-quality materials for over 5 years. We pride ourselves on delivering excellence, reliability, and innovation in every product we offer.</p>
+            <div class="about-features">
+                <div class="feature">
+                    <h3>Quality Assured</h3>
+                    <p>All materials meet international standards</p>
+                </div>
+                <div class="feature">
+                    <h3>Fast Delivery</h3>
+                    <p>Quick nationwide shipping available</p>
+                </div>
+                <div class="feature">
+                    <h3>Expert Support</h3>
+                    <p>24/7 customer assistance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img cement"></div>
+                    <h3>Cutter</h3>
+                    <p>Premium quality cutter</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img steel"></div>
+                    <h3>Diodes</h3>
+                    <p>High-grade structural diodes</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img bricks"></div>
+                    <h3>Scissors</h3>
+                    <p>Durable handable scissors</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img paint"></div>
+                    <h3>Glue Gun</h3>
+                    <p>High elasticity range</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img wood"></div>
+                    <h3>Lead solder </h3>
+                    <p>Premium quality Lead solder </p>
+                    <button class="view-btn">View Details</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-img tiles"></div>
+                    <h3>Aurduno urno board</h3>
+                    <p>Elegant and strong</p>
+                    <button class="view-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>🚚 Bulk Supply</h3>
+                    <p>Wholesale materials for large construction projects</p>
+                </div>
+                <div class="service-card">
+                    <h3>📋 Consultation</h3>
+                    <p>Expert advice on material selection and specifications</p>
+                </div>
+                <div class="service-card">
+                    <h3>💰 Flexible Payment</h3>
+                    <p>Easy payment plans and financing options</p>
+                </div>
+                <div class="service-card">
+                    <h3>✓ Quality Check</h3>
+                    <p>All materials tested and certified</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 BuildPro. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showBrief(section) {
+            const briefDiv = document.getElementById('brief-explanation');
+            const briefText = document.getElementById('brief-text');
+            let text = '';
+
+            switch(section) {
+                case 'home':
+                    text = 'Welcome to Steam kits collection! We are your trusted partner for premium materials, offering quality products and exceptional service for all your projects needs.';
+                    break;
+                case 'about':
+                    text = 'steam kits collection  has over 5 years of experience in supplying high-quality building materials. We ensure excellence, reliability, and innovation in every product we provide.';
+                    break;
+                case 'products':
+                    text = 'Explore our wide range of  materials including Lead solder,Aurduno urno board , Glue Gun, Diodes, Scissors, and Cutter. All products are premium quality and meet international standards.';
+                    break;
+                case 'services':
+                    text = 'Our services include bulk supply for large projects, expert consultation, flexible payment options, and rigorous quality checks to ensure customer satisfaction.';
+                    break;
+                case 'contact':
+                    text = 'Get in touch with us for inquiries, orders, or support. Fill out our contact form or reach us directly for personalized assistance.';
+                    break;
+            }
+
+            briefText.textContent = text;
+            briefDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
